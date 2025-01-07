@@ -7,7 +7,7 @@ import { FaPlus } from 'react-icons/fa';
 import InputMask from 'react-input-mask';
 import Select from 'react-select';
 import * as yup from 'yup';
-import "react-datepicker/dist/react-datepicker.css";
+import 'react-datepicker/dist/react-datepicker.css';
 
 const FormValidation = () => {
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -364,65 +364,65 @@ const FormValidation = () => {
             </label>
           )}
         </div>
-        <div className="mb-5">
-  <label
-    htmlFor="hobbies"
-    className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-  >
-    Hobbies<span className="text-red-500">*</span>
-  </label>
-
-  {fields.map((item, index) => (
-    <div key={item.id} className="mb-3">
-      <div className="flex gap-2">
-        <input
-          {...register(`hobbies[${index}]`)}
-          defaultValue={item.hobby} // Set the default value for existing fields
-          className="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light"
-          placeholder="Enter a hobby"
-        />
-        {index !== 0 && fields.length > 1 && (
-          <button
-            type="button"
-            onClick={() => {
-              if (fields.length > 1) {
-                remove(index); // Remove only if there's more than one input
-              }
-            }}
-            className="text-red-500"
+        <div className='mb-5'>
+          <label
+            htmlFor='hobbies'
+            className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'
           >
-            Remove
-          </button>
-        )}
-      </div>
-      {errors.hobbies?.[index] && (
-        <label className="text-red-500 text-sm">
-          {errors.hobbies[index]?.message}
-        </label>
-      )}
-    </div>
-  ))}
-  <button
-    type="button"
-    onClick={() => append("")} // Append an empty hobby input
-    className="text-blue-500 flex items-center disabled:text-gray-400"
-    disabled={fields.length >= 5} // Disable button if there are already 5 hobbies
-  >
-    <FaPlus className="mr-2" /> Add Hobby
-  </button>
-  {fields.length >= 5 && (
-    <p className="text-red-500 text-sm mt-2">
-      You can add up to 5 hobbies only.
-    </p>
-  )}
-</div>
+            Hobbies<span className='text-red-500'>*</span>
+          </label>
 
-        <div className="mb-5">
-          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+          {fields.map((item, index) => (
+            <div key={item.id} className='mb-3'>
+              <div className='flex gap-2'>
+                <input
+                  {...register(`hobbies[${index}]`)}
+                  defaultValue={item.hobby} // Set the default value for existing fields
+                  className='shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light'
+                  placeholder='Enter a hobby'
+                />
+                {index !== 0 && fields.length > 1 && (
+                  <button
+                    type='button'
+                    onClick={() => {
+                      if (fields.length > 1) {
+                        remove(index); // Remove only if there's more than one input
+                      }
+                    }}
+                    className='text-red-500'
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              {errors.hobbies?.[index] && (
+                <label className='text-red-500 text-sm'>
+                  {errors.hobbies[index]?.message}
+                </label>
+              )}
+            </div>
+          ))}
+          <button
+            type='button'
+            onClick={() => append('')} // Append an empty hobby input
+            className='text-blue-500 flex items-center disabled:text-gray-400'
+            disabled={fields.length >= 5} // Disable button if there are already 5 hobbies
+          >
+            <FaPlus className='mr-2' /> Add Hobby
+          </button>
+          {fields.length >= 5 && (
+            <p className='text-red-500 text-sm mt-2'>
+              You can add up to 5 hobbies only.
+            </p>
+          )}
+        </div>
+
+        <div className='mb-5'>
+          <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>
             Skills
           </label>
           <Controller
-            name="skills"
+            name='skills'
             control={control}
             defaultValue={[]} // Initialize with an empty array
             render={({ field }) => (
@@ -431,63 +431,72 @@ const FormValidation = () => {
                 options={skillOptions}
                 isMulti // Enable multi-select
                 styles={customStyles}
-                value={skillOptions.filter(option => field.value.includes(option.value))} // Map the selected values to the corresponding options
+                value={skillOptions.filter((option) =>
+                  field.value.includes(option.value)
+                )} // Map the selected values to the corresponding options
                 onChange={(selectedOptions) => {
                   // Update form state with selected values
-                  field.onChange(selectedOptions ? selectedOptions.map(option => option.value) : []);
+                  field.onChange(
+                    selectedOptions
+                      ? selectedOptions.map((option) => option.value)
+                      : []
+                  );
                 }}
               />
             )}
           />
           {errors.skills && (
-            <label className="text-red-500 text-sm">{errors.skills.message}</label>
+            <label className='text-red-500 text-sm'>
+              {errors.skills.message}
+            </label>
           )}
         </div>
-        
-        <div className="mb-5">
-        <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-          Date Range
-        </label>
-        <Controller
-          name="dateRange"
-          control={control}
-          defaultValue={[]} // Initialize with an empty array
-          render={({ field }) => (
-            <>
-              <div className="relative">
-                <input
-                  type="text"
-                  readOnly
-                  value={
-                    field.value && field.value[0] && field.value[1]
-                      ? `${field.value[0].toLocaleDateString()} - ${field.value[1].toLocaleDateString()}`
-                      : ""
-                  }
-                  onClick={() => setCalendarOpen(!calendarOpen)} // Toggle calendar visibility
-                  className="border p-2 rounded-md w-full"
-                  placeholder="Select a date range"
-                />
-                {calendarOpen && (
-                  <DatePicker
-                    selected={field.value[0]} // Start date
-                    onChange={(dates) => field.onChange(dates)} // Pass the selected range to react-hook-form
-                    startDate={field.value[0]} // Set start date
-                    endDate={field.value[1]} // Set end date
-                    selectsRange // Enable range selection
-                    inline
-                    dateFormat="MM/dd/yyyy" // Set date format
-                    className="absolute mt-2"
-                    
+
+        <div className='mb-5'>
+          <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>
+            Date Range
+          </label>
+          <Controller
+            name='dateRange'
+            control={control}
+            defaultValue={[]} // Initialize with an empty array
+            render={({ field }) => (
+              <>
+                <div className='relative'>
+                  <input
+                    type='text'
+                    readOnly
+                    value={
+                      field.value && field.value[0] && field.value[1]
+                        ? `${field.value[0].toLocaleDateString()} - ${field.value[1].toLocaleDateString()}`
+                        : ''
+                    }
+                    onClick={() => setCalendarOpen(!calendarOpen)} // Toggle calendar visibility
+                    className='border p-2 rounded-md w-full'
+                    placeholder='Select a date range'
                   />
-                )}
-              </div>
-            </>
+                  {calendarOpen && (
+                    <DatePicker
+                      selected={field.value[0]} // Start date
+                      onChange={(dates) => field.onChange(dates)} // Pass the selected range to react-hook-form
+                      startDate={field.value[0]} // Set start date
+                      endDate={field.value[1]} // Set end date
+                      selectsRange // Enable range selection
+                      inline
+                      dateFormat='MM/dd/yyyy' // Set date format
+                      className='absolute mt-2'
+                    />
+                  )}
+                </div>
+              </>
+            )}
+          />
+          {errors.dateRange && (
+            <label className='text-red-500 text-sm'>
+              {errors.dateRange.message}
+            </label>
           )}
-        />
-        {errors.dateRange && (
-          <label className="text-red-500 text-sm">{errors.dateRange.message}</label>
-        )}
-      </div>
+        </div>
 
         <div className='col-span-full flex justify-end'>
           <button
