@@ -45,6 +45,14 @@ const Assignments = () => {
       checked: false,
       status: 'Completed',
     },
+    {
+      path: '/posts',
+      title: 'Implement redux-toolkit',
+      description:
+        'In this assignment, you are required to create a user form using React Hook Form for efficient form handling. Integrate Yup to define and enforce validation rules for the form fields. Ensure the form includes features like real-time validation feedback, error messages for invalid inputs, and a submit button to handle form submission. This will help you understand how to combine React Hook Form and Yup to build robust and user-friendly forms.',
+      checked: false,
+      status: 'In Progress',
+    },
   ];
 
   // State to track expanded descriptions for each assignment

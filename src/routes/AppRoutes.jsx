@@ -4,6 +4,7 @@ import App from '@/App';
 import CommonLayout from '@/layouts/commonLayout';
 import Counter from '@/pages/counter/counter';
 import FormValidation from '@/pages/form-validation/formValidation';
+import Posts from '@/pages/posts/Posts';
 import Index from '@/pages/products';
 import Cart from '@/pages/products/cart';
 import ProfileDetails from '@/pages/profile/profileDetails';
@@ -47,6 +48,10 @@ const AppRoutes = createBrowserRouter([
       {
         path: '/form-validation',
         element: <FormValidation />,
+      },
+      {
+        path: '/posts',
+        element: <Posts />,
       },
     ],
   },
