@@ -2,7 +2,6 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 
 import customFetchBaseQuery from './customBaseQuery';
 
-
 export const postApi = createApi({
   reducerPath: 'postsApi',
   baseQuery: customFetchBaseQuery({

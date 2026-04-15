@@ -16,7 +16,7 @@ const Posts = () => {
   const [editingPostId, setEditingPostId] = useState(null);
 
   const { data, error, isLoading } = useGetPostsQuery();
-  console.log(useGetPostsQuery())
+  console.log(useGetPostsQuery());
   const [createPost] = useCreatePostMutation();
   const [deletePost] = useDeletePostMutation();
   const [updatePost] = useUpdatePostMutation();
